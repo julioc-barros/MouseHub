@@ -1,0 +1,52 @@
+MouseHub  -  painel independente para o Redragon M815 e o Attack Shark X11
+
+COMO USAR
+  1. Dê dois cliques em "MouseHub.exe". A tela Início mostra os mouses conectados; clique em um para configurá-lo.
+     No topo, o seletor "Mouse:" troca qual mouse está sendo configurado.
+  2. Conecte o mouse por CABO USB ou pelo DONGLE 2.4G (mouse ligado e acordado: mova-o).
+  3. Altere o que quiser e clique em "Aplicar no mouse" (ou Ctrl+S). Passe o mouse sobre
+     "Alterações não aplicadas" para ver a lista exata do que vai mudar.
+  Quer só conhecer? Abra com:  "MouseHub.exe" --demo
+
+ATTACK SHARK X11 (novo)
+  Dispositivos      - mostra os mouses conectados (M815 e X11), por cabo ou dongle, cada um no seu canal
+  Attack Shark X11  - taxa de polling, DPI do estágio 1 (experimental) e cor da luz; só grava (não há leitura)
+  Linha de comando: m815.exe x11 --hz 500 | --dpi 1600 | --rgb 255 0 0
+
+PÁGINAS
+  Início, DPI, Botões, Macros, Iluminação, Desempenho,
+  Teste de polling  - mede a taxa REAL de relatórios do mouse (cabo, dongle ou Bluetooth)
+  Bateria           - nível, quanto tempo dura (medido), gráfico, tempo em cada nível, registros
+  Backup            - salvar/restaurar a configuração e restaurar o padrão de fábrica
+
+BATERIA E REGISTROS
+  O app grava em %APPDATA%\m815:  battery-log.csv (cada mudança de nível e a cada 5 min)
+  e usage-log.csv (conexões, mouse online/offline, gravações, testes). Pode minimizar a janela.
+  Sem abrir a janela:  m815.exe log   (deixe rodando).  Para medir a duração, deixe registrando
+  até a bateria acabar; a página Bateria mostra o consumo por hora e a estimativa.
+
+DIAGNOSTICO DO BLUETOOTH (mouse "bugado" depois de ficar parado)
+  Com o mouse no Bluetooth, abra o Prompt/PowerShell nesta pasta e rode UM destes:
+    m815.exe bt-guided            teste guiado: espera o mouse PARADO (padrao 5 min; use --idle 60 para algo mais curto),
+                                  depois toca um bipe e pede DIREITA, ESQUERDA, DIREITA... a cada 1,5 s. Mostra, por trecho,
+                                  se o mouse mandou o sentido certo ou INVERTIDO, se o cursor acompanhou (mouse x Windows)
+                                  e registra quedas/mudancas da conexao Bluetooth durante a espera.
+                                  Ex.: m815.exe bt-guided --trials 2 --idle 300   (nao toque no mouse durante a espera)
+    m815.exe bt-diag --secs 180   grava durante o uso normal: conexao BLE (intervalo, latencia, quedas),
+                                  movimento bruto e "despertares". Anote a hora em que bugar.
+  Os relatorios ficam em %APPDATA%\m815 (bt-guiado-*.txt, bt-diag-*.txt e *-movimento.csv).
+
+BLUETOOTH
+  Por Bluetooth o mouse só informa a bateria (o firmware não permite configurar).
+  Configure por cabo/dongle: a configuração fica gravada no mouse e vale no Bluetooth também.
+
+SEGURANÇA
+  Antes de cada gravação o programa salva um backup em %APPDATA%\m815\backups, confere lendo
+  de volta e, depois de alguns segundos, confere de novo para avisar se o mouse DESFEZ algum
+  valor (ex.: taxa de polling que o modelo não suporta).
+
+STATUS (validado no seu mouse real, via dongle)
+  Leitura, bateria, versão e a gravação de DPI/quantidade de estágios funcionaram.
+  Ainda não testados no hardware: macros, atalhos, iluminação e botões.
+
+m815.exe é a versão em linha de comando (m815 --help).

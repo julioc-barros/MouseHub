@@ -45,7 +45,7 @@ enum Cmd {
         /// parte do nome do dispositivo pareado
         #[arg(long, default_value = "mouse")]
         name: String,
-        /// endereco Bluetooth (ex.: D3:E5:45:64:22:7F)
+        /// endereco Bluetooth (ex.: AA:BB:CC:DD:EE:FF)
         #[arg(long)]
         address: Option<String>,
     },

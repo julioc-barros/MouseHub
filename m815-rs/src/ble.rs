@@ -109,7 +109,7 @@ mod tests {
 
     #[test]
     fn parses_addresses() {
-        assert_eq!(parse_address("D3:E5:45:64:22:7F").unwrap(), 0xD3E54564227F);
+        assert_eq!(parse_address("AA:BB:CC:DD:EE:FF").unwrap(), 0xAABBCCDDEEFF);
         assert_eq!(parse_address("c99c1581217c").unwrap(), 0xC99C1581217C);
         assert!(parse_address("123").is_err());
     }
